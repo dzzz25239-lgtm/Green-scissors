@@ -3,7 +3,7 @@
 	"id": "greenscissors",
 	"version": "${version}",
 	"name": "Green Scissors",
-	"description": "Emerald translucent left hand and mob highlighting abilities with rebindable keys.",
+	"description": "Permanent translucent emerald left hand toggle and emerald mob highlighting abilities with rebindable keys.",
 	"authors": [
 		"dzzz25239-lgtm"
 	],

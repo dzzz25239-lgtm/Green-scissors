@@ -7,11 +7,7 @@ public final class AbilityConfig {
 	private AbilityConfig() {
 	}
 
-	// Emerald left hand: 15 seconds active, 25 seconds cooldown counted from activation (10 seconds after it ends).
-	public static final int GREEN_HAND_DURATION_TICKS = 15 * 20;
-	public static final int GREEN_HAND_COOLDOWN_TICKS = 25 * 20;
-	public static final int GREEN_HAND_FADE_IN_TICKS = 6;
-	public static final int GREEN_HAND_FADE_OUT_TICKS = 12;
+	// Emerald left hand: toggled with a key, stays enabled until toggled off, no cooldown.
 	public static final int GREEN_HAND_COLOR = 0x0AEFB7;
 	public static final float GREEN_HAND_BASE_ALPHA = 0.55F;
 

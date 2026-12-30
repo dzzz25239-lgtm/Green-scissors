@@ -1,6 +1,5 @@
 package com.greenscissors.client;
 
-import com.greenscissors.AbilityConfig;
 import com.greenscissors.GreenscissorsMod;
 import com.greenscissors.network.HighlightRequestPayload;
 import com.greenscissors.network.HighlightResultPayload;
@@ -42,20 +41,16 @@ public final class GreenscissorsClient implements ClientModInitializer {
 			HighlightResultPayload.TYPE,
 			(payload, context) -> HighlightClientState.handleResult(payload)
 		);
-		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
-			GreenHandClientState.reset();
-			HighlightClientState.reset();
-		});
+		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> HighlightClientState.reset());
 		ClientTickEvents.END_CLIENT_TICK.register(GreenscissorsClient::onEndClientTick);
 	}
 
 	private static void onEndClientTick(Minecraft client) {
-		// In singleplayer the pause menu stops the integrated server, so freeze ability timers there as well.
+		// In singleplayer the pause menu stops the integrated server, so freeze the highlight cooldown there as well.
 		if (client.isPaused()) {
 			return;
 		}
 
-		GreenHandClientState.tick();
 		HighlightClientState.tick();
 
 		while (greenHandKey.consumeClick()) {
@@ -71,28 +66,13 @@ public final class GreenscissorsClient implements ClientModInitializer {
 	}
 
 	private static void handleGreenHandKey() {
-		if (GreenHandClientState.tryActivate()) {
-			ClientFeedback.overlay(
-				ClientFeedback.accent(
-					"message.greenscissors.green_hand.activated",
-					ClientFeedback.seconds(AbilityConfig.GREEN_HAND_DURATION_TICKS)
-				)
-			);
+		boolean enabled = GreenHandClientState.toggle();
+		if (enabled) {
+			ClientFeedback.overlay(ClientFeedback.accent("message.greenscissors.green_hand.enabled"));
 			ClientFeedback.playChime(1.45F, 0.6F);
-		} else if (GreenHandClientState.isActive()) {
-			ClientFeedback.overlay(
-				ClientFeedback.accent(
-					"message.greenscissors.green_hand.active",
-					ClientFeedback.seconds(GreenHandClientState.getActiveTicksRemaining())
-				)
-			);
-		} else if (GreenHandClientState.isOnCooldown()) {
-			ClientFeedback.overlay(
-				ClientFeedback.accent(
-					"message.greenscissors.green_hand.cooldown",
-					ClientFeedback.seconds(GreenHandClientState.getCooldownTicksRemaining())
-				)
-			);
+		} else {
+			ClientFeedback.overlay(ClientFeedback.accent("message.greenscissors.green_hand.disabled"));
+			ClientFeedback.playChime(0.95F, 0.5F);
 		}
 	}
 

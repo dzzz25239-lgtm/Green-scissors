@@ -49,7 +49,7 @@ public abstract class ItemInHandRendererMixin {
 		int light,
 		CallbackInfo ci
 	) {
-		if (hand != InteractionHand.OFF_HAND || !GreenHandClientState.isActive()) {
+		if (hand != InteractionHand.OFF_HAND || !GreenHandClientState.isEnabled()) {
 			return;
 		}
 		if (player.isInvisible() || player.isScoping()) {

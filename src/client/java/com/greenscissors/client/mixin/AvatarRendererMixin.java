@@ -36,7 +36,7 @@ public abstract class AvatarRendererMixin {
 		boolean showSleeve,
 		CallbackInfo ci
 	) {
-		if (!GreenHandClientState.isActive()) {
+		if (!GreenHandClientState.isEnabled()) {
 			return;
 		}
 
