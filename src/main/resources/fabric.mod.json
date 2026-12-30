@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "greenscissors",
+	"version": "${version}",
+	"name": "Green Scissors",
+	"description": "Emerald translucent left hand and mob highlighting abilities with rebindable keys.",
+	"authors": [
+		"dzzz25239-lgtm"
+	],
+	"contact": {
+		"homepage": "https://github.com/dzzz25239-lgtm/Green-scissors",
+		"sources": "https://github.com/dzzz25239-lgtm/Green-scissors",
+		"issues": "https://github.com/dzzz25239-lgtm/Green-scissors/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/greenscissors/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.greenscissors.GreenscissorsMod"
+		],
+		"client": [
+			"com.greenscissors.client.GreenscissorsClient"
+		]
+	},
+	"mixins": [
+		{
+			"config": "greenscissors.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"key.category.greenscissors.main": "Green Scissors",
+	"key.greenscissors.green_hand": "Emerald Left Hand",
+	"key.greenscissors.highlight_mobs": "Highlight Nearby Mobs",
+	"message.greenscissors.green_hand.activated": "Emerald hand active for %s s",
+	"message.greenscissors.green_hand.active": "Emerald hand is already active (%s s left)",
+	"message.greenscissors.green_hand.cooldown": "Emerald hand is recharging: %s s",
+	"message.greenscissors.highlight.activated": "Highlighted %s mobs for %s s",
+	"message.greenscissors.highlight.cooldown": "Mob highlight is recharging: %s s",
+	"message.greenscissors.highlight.no_mobs": "No mobs within %s blocks",
+	"message.greenscissors.highlight.server_unavailable": "Mob highlight is unavailable: this server does not have Green Scissors installed"
+}

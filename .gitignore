@@ -1,0 +1,31 @@
+# Gradle
+.gradle/
+build/
+out/
+classes/
+
+# Run directory (dev client / server)
+run/
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+bin/
+
+# macOS
+.DS_Store
+
+# Logs and crash reports
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr
+
+# Release artifacts
+dist/
