@@ -24,7 +24,7 @@ public final class GreenscissorsClient implements ClientModInitializer {
 			new KeyMapping(
 				"key.greenscissors.green_hand",
 				InputConstants.Type.KEYSYM,
-				InputConstants.KEY_G,
+				InputConstants.KEY_V,
 				KEY_CATEGORY
 			)
 		);
