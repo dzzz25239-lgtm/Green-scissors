@@ -3,9 +3,11 @@
 	"package": "com.greenscissors.client.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"client": [
+		"AbstractContainerScreenMixin",
 		"AvatarRendererMixin",
 		"EntityRendererMixin",
-		"ItemInHandRendererMixin"
+		"ItemInHandRendererMixin",
+		"MinecraftMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

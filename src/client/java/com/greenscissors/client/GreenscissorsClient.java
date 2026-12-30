@@ -1,14 +1,11 @@
 package com.greenscissors.client;
 
 import com.greenscissors.GreenscissorsMod;
-import com.greenscissors.network.HighlightRequestPayload;
-import com.greenscissors.network.HighlightResultPayload;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 
@@ -17,6 +14,7 @@ public final class GreenscissorsClient implements ClientModInitializer {
 
 	private static KeyMapping greenHandKey;
 	private static KeyMapping highlightMobsKey;
+	private static KeyMapping playerGlowKey;
 
 	@Override
 	public void onInitializeClient() {
@@ -36,17 +34,23 @@ public final class GreenscissorsClient implements ClientModInitializer {
 				KEY_CATEGORY
 			)
 		);
-
-		ClientPlayNetworking.registerGlobalReceiver(
-			HighlightResultPayload.TYPE,
-			(payload, context) -> HighlightClientState.handleResult(payload)
+		playerGlowKey = KeyBindingHelper.registerKeyBinding(
+			new KeyMapping(
+				"key.greenscissors.player_glow",
+				InputConstants.Type.KEYSYM,
+				InputConstants.KEY_R,
+				KEY_CATEGORY
+			)
 		);
+
+		PunchyCompat.registerIfPresent();
+
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> HighlightClientState.reset());
 		ClientTickEvents.END_CLIENT_TICK.register(GreenscissorsClient::onEndClientTick);
 	}
 
 	private static void onEndClientTick(Minecraft client) {
-		// In singleplayer the pause menu stops the integrated server, so freeze the highlight cooldown there as well.
+		// In singleplayer the pause menu stops the integrated server, so freeze timers there as well.
 		if (client.isPaused()) {
 			return;
 		}
@@ -60,7 +64,12 @@ public final class GreenscissorsClient implements ClientModInitializer {
 		}
 		while (highlightMobsKey.consumeClick()) {
 			if (client.player != null) {
-				handleHighlightKey(client);
+				HighlightClientState.activate(client);
+			}
+		}
+		while (playerGlowKey.consumeClick()) {
+			if (client.player != null) {
+				handlePlayerGlowKey();
 			}
 		}
 	}
@@ -76,11 +85,14 @@ public final class GreenscissorsClient implements ClientModInitializer {
 		}
 	}
 
-	private static void handleHighlightKey(Minecraft client) {
-		if (client.getConnection() != null && ClientPlayNetworking.canSend(HighlightRequestPayload.TYPE)) {
-			ClientPlayNetworking.send(HighlightRequestPayload.INSTANCE);
+	private static void handlePlayerGlowKey() {
+		boolean enabled = PlayerGlowClientState.toggle();
+		if (enabled) {
+			ClientFeedback.overlay(ClientFeedback.accent("message.greenscissors.player_glow.enabled"));
+			ClientFeedback.playChime(1.25F, 0.55F);
 		} else {
-			ClientFeedback.overlay(ClientFeedback.accent("message.greenscissors.highlight.server_unavailable"));
+			ClientFeedback.overlay(ClientFeedback.accent("message.greenscissors.player_glow.disabled"));
+			ClientFeedback.playChime(0.85F, 0.45F);
 		}
 	}
 }

@@ -2,10 +2,13 @@
 	"key.category.greenscissors.main": "Green Scissors",
 	"key.greenscissors.green_hand": "Изумрудная левая рука",
 	"key.greenscissors.highlight_mobs": "Подсветка мобов рядом",
+	"key.greenscissors.player_glow": "Изумрудное свечение игрока",
 	"message.greenscissors.green_hand.enabled": "Изумрудная рука включена",
 	"message.greenscissors.green_hand.disabled": "Изумрудная рука выключена",
+	"message.greenscissors.player_glow.enabled": "Изумрудное свечение включено",
+	"message.greenscissors.player_glow.disabled": "Изумрудное свечение выключено",
+	"message.greenscissors.offhand.locked": "Факел нельзя взять во вторую руку",
 	"message.greenscissors.highlight.activated": "Подсвечено мобов: %s (эффект %s с)",
 	"message.greenscissors.highlight.cooldown": "Перезарядка подсветки: %s с",
-	"message.greenscissors.highlight.no_mobs": "В радиусе %s блоков нет мобов",
-	"message.greenscissors.highlight.server_unavailable": "Подсветка недоступна: на сервере не установлен мод Green Scissors"
+	"message.greenscissors.highlight.no_mobs": "В радиусе %s блоков нет мобов"
 }

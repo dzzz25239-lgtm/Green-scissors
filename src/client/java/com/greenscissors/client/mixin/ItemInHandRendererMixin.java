@@ -1,6 +1,7 @@
 package com.greenscissors.client.mixin;
 
 import com.greenscissors.client.GreenHandClientState;
+import com.greenscissors.client.PunchyCompat;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
@@ -19,7 +20,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * Vanilla does not render the off-hand arm when it is empty, and only renders the held item when it is not empty.
  * While the emerald hand is active we additionally draw the left arm in the off-hand pose, so it stays visible
  * even when the main hand holds an item. Rendering itself is delegated to AvatarRenderer#renderLeftHand, which is
- * intercepted by AvatarRendererMixin and replaced with the translucent emerald model.
+ * intercepted by AvatarRendererMixin and replaced with the translucent emerald model. Any off-hand item that was
+ * present before enabling the hand is hidden while the emerald hand occupies that hand slot.
  */
 @Mixin(ItemInHandRenderer.class)
 public abstract class ItemInHandRendererMixin {
@@ -35,7 +37,7 @@ public abstract class ItemInHandRendererMixin {
 		throw new AssertionError();
 	}
 
-	@Inject(method = "renderArmWithItem", at = @At("HEAD"))
+	@Inject(method = "renderArmWithItem", at = @At("HEAD"), cancellable = true)
 	private void greenscissors$renderEmeraldOffHand(
 		AbstractClientPlayer player,
 		float partialTick,
@@ -50,6 +52,11 @@ public abstract class ItemInHandRendererMixin {
 		CallbackInfo ci
 	) {
 		if (hand != InteractionHand.OFF_HAND || !GreenHandClientState.isEnabled()) {
+			return;
+		}
+		// Punchy renders first-person arms itself (with our texture supplied through its API);
+		// injecting an extra vanilla arm here would show two left hands at once.
+		if (PunchyCompat.isLoaded()) {
 			return;
 		}
 		if (player.isInvisible() || player.isScoping()) {
@@ -73,6 +80,10 @@ public abstract class ItemInHandRendererMixin {
 			this.renderPlayerArm(poseStack, submitNodeCollector, light, equipProgress, swingProgress, HumanoidArm.LEFT);
 		} finally {
 			poseStack.popPose();
+		}
+		// Never draw an off-hand item on top of the emerald hand.
+		if (!stack.isEmpty()) {
+			ci.cancel();
 		}
 	}
 }

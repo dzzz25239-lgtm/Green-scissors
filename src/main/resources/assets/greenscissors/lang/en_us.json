@@ -2,10 +2,13 @@
 	"key.category.greenscissors.main": "Green Scissors",
 	"key.greenscissors.green_hand": "Emerald Left Hand",
 	"key.greenscissors.highlight_mobs": "Highlight Nearby Mobs",
+	"key.greenscissors.player_glow": "Emerald Player Glow",
 	"message.greenscissors.green_hand.enabled": "Emerald hand enabled",
 	"message.greenscissors.green_hand.disabled": "Emerald hand disabled",
+	"message.greenscissors.player_glow.enabled": "Emerald glow enabled",
+	"message.greenscissors.player_glow.disabled": "Emerald glow disabled",
+	"message.greenscissors.offhand.locked": "A torch cannot be held in the emerald hand",
 	"message.greenscissors.highlight.activated": "Highlighted %s mobs for %s s",
 	"message.greenscissors.highlight.cooldown": "Mob highlight is recharging: %s s",
-	"message.greenscissors.highlight.no_mobs": "No mobs within %s blocks",
-	"message.greenscissors.highlight.server_unavailable": "Mob highlight is unavailable: this server does not have Green Scissors installed"
+	"message.greenscissors.highlight.no_mobs": "No mobs within %s blocks"
 }
